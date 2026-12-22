@@ -1,0 +1,547 @@
+{
+  "skeleton": {
+    "spine": "4.2.00",
+    "fps": 30,
+    "x": -160,
+    "y": -26,
+    "width": 340,
+    "height": 310
+  },
+  "bones": [
+    {
+      "name": "root",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "length": 0
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "x": 0,
+      "y": 46,
+      "rotation": 90,
+      "length": 76
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "x": 82,
+      "y": 0,
+      "rotation": 4,
+      "length": 73
+    },
+    {
+      "name": "signal",
+      "parent": "head",
+      "x": 94,
+      "y": 24,
+      "rotation": 15,
+      "length": 42
+    },
+    {
+      "name": "arm.L",
+      "parent": "body",
+      "x": 39,
+      "y": 52,
+      "rotation": 128,
+      "length": 62
+    },
+    {
+      "name": "hand.L",
+      "parent": "arm.L",
+      "x": 62,
+      "y": 0,
+      "rotation": 22,
+      "length": 36
+    },
+    {
+      "name": "arm.R",
+      "parent": "body",
+      "x": 39,
+      "y": -52,
+      "rotation": -58,
+      "length": 62
+    },
+    {
+      "name": "hand.R",
+      "parent": "arm.R",
+      "x": 62,
+      "y": 0,
+      "rotation": 48,
+      "length": 36
+    },
+    {
+      "name": "boot.L",
+      "parent": "body",
+      "x": 5,
+      "y": 26,
+      "rotation": 112,
+      "length": 42
+    },
+    {
+      "name": "boot.R",
+      "parent": "body",
+      "x": 5,
+      "y": -26,
+      "rotation": -112,
+      "length": 42
+    }
+  ],
+  "slots": [
+    {
+      "name": "boot.L",
+      "bone": "boot.L",
+      "attachment": "boot.L"
+    },
+    {
+      "name": "arm.L",
+      "bone": "arm.L",
+      "attachment": "arm.L"
+    },
+    {
+      "name": "boot.R",
+      "bone": "boot.R",
+      "attachment": "boot.R"
+    },
+    {
+      "name": "arm.R",
+      "bone": "arm.R",
+      "attachment": "arm.R"
+    },
+    {
+      "name": "signal",
+      "bone": "signal",
+      "attachment": "signal"
+    },
+    {
+      "name": "body",
+      "bone": "body",
+      "attachment": "body"
+    },
+    {
+      "name": "head",
+      "bone": "head",
+      "attachment": "head"
+    },
+    {
+      "name": "hand.L",
+      "bone": "hand.L",
+      "attachment": "hand.L"
+    },
+    {
+      "name": "hand.R",
+      "bone": "hand.R",
+      "attachment": "hand.R"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "boot.L": {
+          "boot.L": {
+            "x": 20,
+            "rotation": 0,
+            "width": 70,
+            "height": 54
+          }
+        },
+        "arm.L": {
+          "arm.L": {
+            "x": 24,
+            "rotation": 0,
+            "width": 88,
+            "height": 54
+          }
+        },
+        "boot.R": {
+          "boot.R": {
+            "x": 20,
+            "rotation": 0,
+            "width": 70,
+            "height": 54
+          }
+        },
+        "arm.R": {
+          "arm.R": {
+            "x": 24,
+            "rotation": 0,
+            "width": 88,
+            "height": 54
+          }
+        },
+        "signal": {
+          "signal": {
+            "x": 22,
+            "rotation": -90,
+            "width": 48,
+            "height": 72
+          }
+        },
+        "body": {
+          "body": {
+            "x": 40,
+            "rotation": -90,
+            "width": 140,
+            "height": 126
+          }
+        },
+        "head": {
+          "head": {
+            "x": 42,
+            "rotation": -90,
+            "width": 244,
+            "height": 150
+          }
+        },
+        "hand.L": {
+          "hand.L": {
+            "x": 16,
+            "rotation": 0,
+            "width": 60,
+            "height": 56
+          }
+        },
+        "hand.R": {
+          "hand.R": {
+            "x": 19,
+            "rotation": 0,
+            "width": 84,
+            "height": 72
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "wave": {
+      "bones": {
+        "body": {
+          "translate": [
+            {
+              "time": 0,
+              "y": 0
+            },
+            {
+              "time": 0.25,
+              "y": 6
+            },
+            {
+              "time": 0.5,
+              "y": 10
+            },
+            {
+              "time": 0.75,
+              "y": 6
+            },
+            {
+              "time": 1,
+              "y": 0
+            },
+            {
+              "time": 1.25,
+              "y": -6
+            },
+            {
+              "time": 1.5,
+              "y": -10
+            },
+            {
+              "time": 1.75,
+              "y": -6
+            },
+            {
+              "time": 2,
+              "y": 0
+            }
+          ]
+        },
+        "head": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.5,
+              "value": 5
+            },
+            {
+              "time": 1,
+              "value": 0
+            },
+            {
+              "time": 1.5,
+              "value": -4
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        },
+        "signal": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.5,
+              "value": 10
+            },
+            {
+              "time": 1,
+              "value": -4
+            },
+            {
+              "time": 1.5,
+              "value": 8
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        },
+        "hand.R": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.25,
+              "value": 28
+            },
+            {
+              "time": 0.5,
+              "value": -22
+            },
+            {
+              "time": 0.75,
+              "value": 28
+            },
+            {
+              "time": 1,
+              "value": -22
+            },
+            {
+              "time": 1.25,
+              "value": 28
+            },
+            {
+              "time": 1.5,
+              "value": -22
+            },
+            {
+              "time": 1.75,
+              "value": 14
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        },
+        "arm.R": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.5,
+              "value": 10
+            },
+            {
+              "time": 1,
+              "value": 0
+            },
+            {
+              "time": 1.5,
+              "value": 7
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        },
+        "arm.L": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.5,
+              "value": 8
+            },
+            {
+              "time": 1,
+              "value": 0
+            },
+            {
+              "time": 1.5,
+              "value": -6
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        }
+      }
+    },
+    "hover": {
+      "bones": {
+        "body": {
+          "translate": [
+            {
+              "time": 0,
+              "y": 0
+            },
+            {
+              "time": 0.25,
+              "y": 6
+            },
+            {
+              "time": 0.5,
+              "y": 10
+            },
+            {
+              "time": 0.75,
+              "y": 6
+            },
+            {
+              "time": 1,
+              "y": 0
+            },
+            {
+              "time": 1.25,
+              "y": -6
+            },
+            {
+              "time": 1.5,
+              "y": -10
+            },
+            {
+              "time": 1.75,
+              "y": -6
+            },
+            {
+              "time": 2,
+              "y": 0
+            }
+          ]
+        },
+        "head": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.5,
+              "value": -5
+            },
+            {
+              "time": 1,
+              "value": 0
+            },
+            {
+              "time": 1.5,
+              "value": 5
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        },
+        "arm.R": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": -75
+            },
+            {
+              "time": 1,
+              "value": -80
+            },
+            {
+              "time": 2,
+              "value": -75
+            }
+          ]
+        },
+        "hand.R": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": -62
+            },
+            {
+              "time": 1,
+              "value": -68
+            },
+            {
+              "time": 2,
+              "value": -62
+            }
+          ]
+        },
+        "boot.L": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.5,
+              "value": -12
+            },
+            {
+              "time": 1,
+              "value": 0
+            },
+            {
+              "time": 1.5,
+              "value": 10
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        },
+        "boot.R": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.5,
+              "value": 10
+            },
+            {
+              "time": 1,
+              "value": 0
+            },
+            {
+              "time": 1.5,
+              "value": -12
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

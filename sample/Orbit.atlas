@@ -1,0 +1,21 @@
+Orbit.png
+size: 512,512
+filter: Linear,Linear
+boot.L
+  bounds: 4,4,70,54
+arm.L
+  bounds: 80,4,88,54
+boot.R
+  bounds: 174,4,70,54
+arm.R
+  bounds: 250,4,88,54
+signal
+  bounds: 344,4,48,72
+body
+  bounds: 4,82,140,126
+head
+  bounds: 150,82,244,150
+hand.L
+  bounds: 400,82,60,56
+hand.R
+  bounds: 4,238,84,72

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src data:; script-src 'self' 'unsafe-inline'">
+<title>骨架工作室</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 24 15 7 26 19Z"/><g fill="var(--bg)"><circle cx="6" cy="24" r="4"/><circle cx="15" cy="7" r="4"/><circle cx="26" cy="19" r="4"/></g></svg>
+<strong>骨架工作室</strong><i class="divider"></i>
+<b id="file">Spine JSON</b><small id="ver"></small>
+<span class="space"></span>
+<button id="undo" title="復原 (Ctrl+Z)" data-icon="undo"></button><button id="redo" title="重做 (Ctrl+Y)" data-icon="redo"></button>
+<i class="divider"></i>
+<button id="sample">載入範例</button><button class="outline" id="open" data-icon="folder">開啟檔案</button>
+<button id="save" class="primary" data-icon="save">另存 JSON</button>
+</header>
+<main>
+<aside class="left">
+<div class="skin" id="projectRow" hidden><label>骨架<select id="skeleton"></select></label></div>
+<h2>骨骼階層 <small id="count"></small></h2>
+<div class="search"><span data-icon="search"></span><input type="search" id="filter" placeholder="搜尋骨骼" aria-label="搜尋骨骼"></div>
+<div id="tree"></div>
+<div class="skin"><label>皮膚<select id="skin"></select></label></div>
+</aside>
+<section id="stage">
+<div class="tools">
+<div class="group"><button id="setup">初始姿勢</button><button id="animate">動畫</button></div>
+<i class="divider"></i>
+<button id="move" data-icon="move" title="移動 (V)">移動</button><button id="rotate" data-icon="rotate" title="旋轉 (R)">旋轉</button>
+<span class="space"></span>
+<button id="grid" data-icon="grid" title="格線"></button>
+<button id="bones" data-icon="bone" title="顯示骨架 (B)"></button>
+</div>
+<div id="viewport">
+<canvas id="canvas"></canvas>
+<div class="zoom"><button id="out" title="縮小" data-icon="minus"></button><button id="zoom" title="原始大小">100%</button><button id="in" title="放大" data-icon="plus"></button><i class="divider"></i><button id="fit" title="符合視窗 (F)" data-icon="fit"></button></div>
+<div class="hint">中鍵平移　滾輪縮放</div>
+</div>
+</section>
+<aside class="right">
+<h2>骨骼屬性</h2>
+<div class="props">
+<div class="title"><span data-icon="bone"></span><b id="boneName"></b></div>
+<div class="sub" id="parent"></div>
+<hr>
+<div id="fields"></div>
+<p id="explain"></p>
+</div>
+<div class="stats"><div>插槽 <b id="slots"></b></div><div>圖集區域 <b id="regions"></b></div></div>
+</aside>
+</main>
+<section id="timeline">
+<div class="bar">
+<label>動畫<select id="clip"></select></label>
+<button id="newclip" title="新增動畫" data-icon="plus"></button>
+<i class="divider"></i>
+<button id="first" title="回到起點" data-icon="first"></button><button id="play" class="primary" title="播放 / 暫停 (Space)"></button>
+<button id="loop" data-icon="loop" title="循環播放"></button>
+<input id="time" type="number" min="0" step="0.01" aria-label="時間（秒）"><small>秒</small>
+<span class="space"></span>
+<label title="延長尺規以新增關鍵幀，實際動畫長度由最後一幀決定">尺規（秒）<input id="range" type="number" min="0.01" step="0.5"></label>
+<i class="divider"></i>
+<select id="curve" aria-label="關鍵幀插值"><option value="linear">線性</option><option value="stepped">階梯</option><option value="bezier" disabled>貝茲曲線</option></select>
+<button id="deleteKey" data-icon="trash" title="移除目前軌道的關鍵幀 (Delete)">刪除幀</button>
+</div>
+<div id="tracks"><div id="tracksLeft"></div><div id="rail"></div></div>
+</section>
+<footer><button id="notes" data-icon="info"></button><span id="status" role="status">正在載入素材…</span><span class="space"></span><span id="end"></span></footer>
+<dialog id="message"><h2 id="heading"></h2><div id="details"></div><form method="dialog"><button class="primary">確定</button></form></dialog>
+<dialog id="newDialog"><h2>新增動畫</h2><form id="make"><input id="animName" required maxlength="128" placeholder="動畫名稱" autocomplete="off"><div id="error"></div><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">建立</button></div></form></dialog>
+<script src="engine.js"></script><script src="project.js"></script><script src="app.js"></script>
+</body></html>

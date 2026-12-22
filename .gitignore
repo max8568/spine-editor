@@ -1,0 +1,21 @@
+# Local build and distribution output
+/bin/
+/obj/
+/release/
+/Desktop/
+/SpineEditor-Windows.zip
+/.vs/
+*.user
+
+# Test dependencies, staging and screenshots
+/checks/node_modules/
+/checks/package/
+/checks/*.png
+
+# Keep local projects and their artwork out of the repository.
+/sample/*
+!/sample/Orbit.json
+!/sample/Orbit.atlas
+!/sample/Orbit.png
+*.spine
+Thumbs.db
