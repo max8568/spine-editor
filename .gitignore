@@ -17,3 +17,7 @@
 !/sample/Orbit.png
 *.spine
 Thumbs.db
+
+# Local shortcut and icon design candidates
+/SpineEditor.exe.lnk
+/docs/icon-studio/
