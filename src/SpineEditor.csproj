@@ -3,6 +3,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>ui\app.ico</ApplicationIcon>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
@@ -11,7 +12,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" />
     <EmbeddedResource Include="ui\*" />
-    <Content Include="sample\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\sample\*" LinkBase="sample" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="WinFormsOnly" BeforeTargets="ResolveAssemblyReferences">
     <ItemGroup>

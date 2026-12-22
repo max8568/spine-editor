@@ -32,6 +32,7 @@ sealed class Editor : Form
     {
         this.args = args;
         check = args.Contains("--check");
+        Icon = new Icon(typeof(Editor), "ui.app.ico");
         Text = "骨架工作室  ·  Spine JSON Editor";
         ClientSize = new(1360, 850);
         MinimumSize = new(1000, 690);

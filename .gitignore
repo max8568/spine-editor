@@ -1,9 +1,7 @@
 # Local build and distribution output
-/bin/
-/obj/
+/src/bin/
+/src/obj/
 /release/
-/Desktop/
-/SpineEditor-Windows.zip
 /.vs/
 *.user
 

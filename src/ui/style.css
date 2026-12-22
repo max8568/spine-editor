@@ -131,7 +131,6 @@ header {
   gap: 9px;
 }
 header .mark {
-  color: var(--accent);
   width: 28px;
   height: 28px;
 }

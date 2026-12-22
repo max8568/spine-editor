@@ -36,7 +36,7 @@ const { pathToFileURL } = require('node:url');
         },
       };
     });
-    await page.goto(pathToFileURL(process.cwd() + '/ui/index.html').href);
+    await page.goto(pathToFileURL(process.cwd() + '/src/ui/index.html').href);
     const run = (code) => page.evaluate(code);
     const ready = async () => {
       await page.waitForFunction(() => !document.body.inert, null, { timeout: 5000 });
@@ -63,7 +63,7 @@ const { pathToFileURL } = require('node:url');
       assert.ok(await run('items.some(i=>i.mesh)'));
       assert.ok(await run('items.some(i=>i.mask)'));
       assert.ok(await run("Math.abs(map.get('Body2').b.x-24.01738) < 0.0001"));
-      if (process.argv.includes('--preview')) await page.screenshot({ path: 'bin/verify/' + name + '.png' });
+      if (process.argv.includes('--preview')) await page.screenshot({ path: 'src/bin/verify/' + name + '.png' });
       for (let index = 0; index < n; index++) {
         await page.selectOption('#skeleton', { index });
         await ready();

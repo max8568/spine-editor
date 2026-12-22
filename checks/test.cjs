@@ -31,7 +31,7 @@ const read = (name) => fs.readFileSync(name, 'utf8');
         },
       };
     }, msg);
-    await page.goto(require('url').pathToFileURL(process.cwd() + '/ui/index.html').href);
+    await page.goto(require('url').pathToFileURL(process.cwd() + '/src/ui/index.html').href);
     await page.waitForTimeout(350);
     const click = (id) => page.locator('#' + id).click({ timeout: 2500 });
     const edit = async (selector, v) => {
