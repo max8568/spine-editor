@@ -12,38 +12,51 @@ static class Program
     [STAThread]
     static void Main(string[] args)
     {
+        AgentCommand? command = null;
+        if (AgentCommand.Matches(args))
+        {
+            if (args[0] == "help") { AgentCommand.Help(); return; }
+            try { command = new AgentCommand(args); }
+            catch (Exception ex) { AgentCommand.Fail(ex.Message); return; }
+        }
         ApplicationConfiguration.Initialize();
-        Application.Run(new Editor(args));
+        Application.Run(new Editor(args, command));
     }
 }
 
 sealed class Editor : Form
 {
     readonly WebView2 view = new() { Dock = DockStyle.Fill, AllowExternalDrop = false };
-    readonly bool check;
+    readonly bool check, hidden;
+    readonly AgentCommand? command;
     readonly string[] args;
-    string? source, pending;
+    string? source, pending, usedAtlas;
     bool dirty;
     int checkStage;
     readonly string testOutput = Path.Combine(Path.GetTempPath(), "SpineEditor-" + Guid.NewGuid().ToString("N") + ".json");
     readonly System.Windows.Forms.Timer timeout = new() { Interval = 18000 };
 
-    public Editor(string[] args)
+    protected override bool ShowWithoutActivation => hidden;
+
+    public Editor(string[] args, AgentCommand? command)
     {
         this.args = args;
-        check = args.Contains("--check");
+        this.command = command;
+        check = command == null && args.Contains("--check");
+        hidden = check || command != null;
         Icon = new Icon(typeof(Editor), "ui.app.ico");
         Text = "骨架工作室  ·  Spine JSON Editor";
         ClientSize = new(1360, 850);
         MinimumSize = new(1000, 690);
         StartPosition = FormStartPosition.CenterScreen;
-        if (check)
+        if (hidden)
         {
             Opacity = 0; ShowInTaskbar = false; Environment.ExitCode = 1;
-            timeout.Tick += (_, _) => { Environment.ExitCode = 3; Close(); }; timeout.Start();
+            if (command != null) { timeout.Interval = 60000; StartPosition = FormStartPosition.Manual; Location = new(-32000, -32000); }
+            timeout.Tick += (_, _) => { if (command != null) Fail("執行超過 60 秒，已停止。"); else { Environment.ExitCode = 3; Close(); } }; timeout.Start();
         }
         var area = Screen.FromControl(this).WorkingArea;
-        if (!check && (area.Width < Width || area.Height < Height)) WindowState = FormWindowState.Maximized;
+        if (!hidden && (area.Width < Width || area.Height < Height)) WindowState = FormWindowState.Maximized;
         Controls.Add(view);
         Shown += async (_, _) =>
         {
@@ -70,13 +83,13 @@ sealed class Editor : Form
                 };
                 core.WebMessageReceived += Receive;
                 var html = ReadUI("index.html").Replace("<link rel=\"stylesheet\" href=\"style.css\">", "<style>" + ReadUI("style.css") + "</style>");
-                foreach (var file in new[] { "engine.js", "project.js", "app.js" })
+                foreach (var file in new[] { "engine.js", "project.js", "app.js", "agent.js" })
                     html = html.Replace($"<script src=\"{file}\"></script>", "<script>" + ReadUI(file) + "</script>");
                 core.NavigateToString(html);
             }
             catch (Exception ex) { Fail(ex.Message); Close(); }
         };
-        FormClosing += (_, e) => { if (!check && !CanLeave()) e.Cancel = true; };
+        FormClosing += (_, e) => { if (!hidden && !CanLeave()) e.Cancel = true; };
     }
     static string ReadUI(string file)
     {
@@ -90,7 +103,8 @@ sealed class Editor : Form
     void Fail(string message)
     {
         Log(message);
-        if (check) { Environment.ExitCode = 2; Close(); }
+        if (command != null) { AgentCommand.Fail(message); Close(); }
+        else if (check) { Environment.ExitCode = 2; Close(); }
         else MessageBox.Show(this, message, "骨架工作室", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
     bool CanLeave() => !dirty || MessageBox.Show(this, "尚有未另存的變更，要放棄變更嗎？", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
@@ -109,7 +123,7 @@ sealed class Editor : Form
                 switch (m.GetProperty("type").GetString())
                 {
                     case "ready":
-                        var inputs = args.Where(a => a != "--check").ToArray();
+                        var inputs = command?.Files ?? args.Where(a => a != "--check").ToArray();
                         if (inputs.Length > 0) LoadSet(inputs); else Sample();
                         break;
                     case "sample": if (CanLeave()) Sample(); break;
@@ -124,6 +138,7 @@ sealed class Editor : Form
                         break;
                     case "loaded":
                         source = pending; dirty = false;
+                        if (command != null) { Send(command.Message); break; }
                         Text = Path.GetFileName(source) + "  ·  骨架工作室";
                         if (check)
                         {
@@ -152,6 +167,10 @@ sealed class Editor : Form
                     case "verified":
                         if (check) { Environment.ExitCode = m.GetProperty("ok").GetBoolean() ? 0 : 5; Close(); }
                         break;
+                    case "result":
+                        if (command != null) { Environment.ExitCode = 0; command.Finish(m, usedAtlas); Close(); }
+                        break;
+                    case "failed" when command != null: Fail(m.GetProperty("error").GetString()!); break;
                     case "failed": pending = source; if (check) { Environment.ExitCode = 4; Close(); } break;
                     case "dirty": dirty = m.GetProperty("value").GetBoolean(); break;
                     case "save": if (source != null) SaveCopy(m.GetProperty("data").GetString()!, m.GetProperty("skeleton").GetString()); break;
@@ -220,7 +239,7 @@ sealed class Editor : Form
         {
             var binary = ReadProject(path);
             pending = path;
-            Send(new { type = "project", name = Path.GetFileName(path), binary });
+            Send(new { type = "project", name = Path.GetFileName(path), binary, skeleton = command?.Get("skeleton") });
             return;
         }
         var json = File.ReadAllText(path);
@@ -244,11 +263,12 @@ sealed class Editor : Form
                 return;
             }
         }
-        if (atlasPath == null && !check)
+        if (atlasPath == null && !hidden)
         {
             using var dlg = new OpenFileDialog { Title = "選取圖集，取消則只看骨架", InitialDirectory = Path.GetDirectoryName(path), Filter = "Spine 圖集|*.atlas;*.atlas.txt" };
             if (dlg.ShowDialog(this) == DialogResult.OK) atlasPath = dlg.FileName;
         }
+        usedAtlas = atlasPath == null ? null : Path.GetFullPath(atlasPath);
         var atlas = atlasPath == null ? "" : File.ReadAllText(atlasPath);
         Dictionary<string, string> pages = new();
         bool next = true;

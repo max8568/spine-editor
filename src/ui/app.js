@@ -139,7 +139,11 @@ async function load(m, nextProject, nextSkeleton) {
     if (m.binary) {
       nextProject = readSpineProject(Uint8Array.fromBase64(m.binary));
       const list = nextProject.skeletons;
-      nextSkeleton = list.find((s) => s[2] && s[35]) || list.find((s) => s[35]) || list[0];
+      nextSkeleton = m.skeleton
+        ? list.find((s) => s[1] === m.skeleton)
+        : list.find((s) => s[2] && s[35]) || list.find((s) => s[35]) || list[0];
+      if (!nextSkeleton)
+        throw Error(`找不到骨架「${m.skeleton}」，可用：${list.map((s) => s[1]).join('、')}`);
     }
     let requested;
     if (nextSkeleton || m.loose) {
@@ -208,7 +212,7 @@ async function load(m, nextProject, nextSkeleton) {
     );
     send('loaded');
   } catch (e) {
-    send('failed');
+    send('failed', { error: e.message });
     status('無法開啟 ' + m.name);
     notice(
       '無法開啟素材',
@@ -230,6 +234,7 @@ $('skeleton').onchange = () => {
 window.chrome.webview.addEventListener('message', ({ data: m }) => {
   if (m.type === 'images') receiveImages?.(m);
   if (m.type === 'project') load(m);
+  if (m.type === 'command') runCommand(m);
   if (m.type === 'saved') {
     saved = JSON.stringify(JSON.parse(m.data));
     syncDirty();
@@ -583,19 +588,21 @@ function changePose(k, p) {
   if (k === 'rotate') f[rig.old ? 'angle' : 'value'] = round(p.rotation - (b.rotation ?? 0));
   if (k === 'scale') Object.assign(f, { x: round(p.sx / (b.scaleX ?? 1)), y: round(p.sy / (b.scaleY ?? 1)) });
 }
+function dropKey(k) {
+  const list = keys(k),
+    i = list.indexOf(current(k));
+  list.splice(i, 1);
+  if (list[i - 1]?.curve !== 'stepped') linearize(list[i - 1]);
+  if (!list.length) delete tracks()[k];
+  if (!Object.keys(tracks()).length) delete anim().bones[selected];
+}
 function toggleKey(k) {
   if (setup || $('key-' + k).disabled) return;
   stop();
   const before = snapshot(),
     f = current(k);
-  if (f) {
-    const list = keys(k),
-      i = list.indexOf(f);
-    list.splice(i, 1);
-    if (list[i - 1]?.curve !== 'stepped') linearize(list[i - 1]);
-    if (!list.length) delete tracks()[k];
-    if (!Object.keys(tracks()).length) delete anim().bones[selected];
-  } else changePose(k, map.get(selected));
+  if (f) dropKey(k);
+  else changePose(k, map.get(selected));
   commit(before, f ? '已移除關鍵幀' : '已插入關鍵幀');
 }
 function refresh() {

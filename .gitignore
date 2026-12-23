@@ -21,3 +21,6 @@ Thumbs.db
 # Local shortcut and icon design candidates
 /SpineEditor.exe.lnk
 /docs/icon-studio/
+
+# Local link to .claude/skills for Codex
+/.agents/skills/spine-animation
